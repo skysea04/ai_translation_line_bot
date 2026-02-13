@@ -138,6 +138,8 @@ https://ai-translation-line-bot.<your-subdomain>.workers.dev
 
 將 bot 加入 LINE 群組，之後群組中的中文和印尼語訊息就會自動翻譯。
 
+> **注意**：LINE 群組限制一次只能有一個 bot。如果群組內已有其他 bot，需先將其移除，才能加入此翻譯 bot。
+
 ## CI/CD
 
 專案包含 GitHub Actions workflow（`.github/workflows/deploy-worker.yml`），可在 push 到 master 時自動部署。目前已停用自動觸發，僅保留手動觸發（workflow_dispatch）。

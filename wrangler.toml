@@ -1,0 +1,20 @@
+name = "ai-translation-line-bot"
+main = "src/cf_worker.py"
+compatibility_date = "2025-11-02"
+compatibility_flags = ["python_workers"]
+
+# KV Namespace binding
+[[kv_namespaces]]
+binding = "MESSAGE_HISTORY"
+id = "1b523df2b31d46a2babd5add1b655094"
+
+# Environment variables set via `wrangler secret put`:
+# - LINE_CHANNEL_SECRET
+# - LINE_CHANNEL_ACCESS_TOKEN
+# - GEMINI_API_KEY
+[vars]
+
+[observability]
+[observability.logs]
+enabled = true
+invocation_logs = true

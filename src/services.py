@@ -98,7 +98,7 @@ async def _process_event(
     # Translate via Gemini
     print(f"[step] Calling Gemini (model={gemini_repo.api_key[:8]}...)...")
     try:
-        result = await gemini_repo.translate(text, context_messages)
+        result = await gemini_repo.translate(text, sender_name, context_messages)
         print(f"[step] Gemini returned: translated='{result.translated_text}', should_reply={result.should_reply}")
     except GeminiApiError as e:
         print(f"[translate] Gemini error for group {group_id}: {e}")

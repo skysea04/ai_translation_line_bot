@@ -18,7 +18,7 @@ class GeminiRepository:
     def __init__(self, api_key: str):
         self.api_key = api_key
 
-    def _build_prompt(self, current_text: str, context_messages: list[ChatMessage]) -> str:
+    def _build_prompt(self, current_text: str, sender_name: str, context_messages: list[ChatMessage]) -> str:
         if context_messages:
             context_lines = [f"[{msg.timestamp}] {msg.sender_name}: {msg.text}" for msg in context_messages]
             context_str = "\n".join(context_lines)
@@ -27,16 +27,17 @@ class GeminiRepository:
 
         return TRANSLATION_PROMPT.format(
             context_messages=context_str,
+            sender_name=sender_name,
             current_message=current_text,
         )
 
-    async def translate(self, text: str, context_messages: list[ChatMessage]) -> TranslationResult:
+    async def translate(self, text: str, sender_name: str, context_messages: list[ChatMessage]) -> TranslationResult:
         if context_messages:
             for msg in context_messages:
                 print(f"[Gemini] context: {msg.sender_name}: {msg.text}")
         else:
             print("[Gemini] context: (none)")
-        prompt = self._build_prompt(text, context_messages)
+        prompt = self._build_prompt(text, sender_name, context_messages)
         print(f"[Gemini] model={GEMINI_MODEL}, prompt_len={len(prompt)}")
 
         url = f"{GEMINI_API_URL}/{GEMINI_MODEL}:generateContent?key={self.api_key}"
